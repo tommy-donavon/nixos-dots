@@ -6,7 +6,6 @@
 {
   perSystem =
     {
-      system,
       pkgs,
       ...
     }:
@@ -18,7 +17,7 @@
         else
           self.nixosConfigurations.gnome-vm-x86_64;
 
-      vmImage = vmConfig.config.system.build.qcow-efi;
+      vmImage = vmConfig.config.system.build.image;
 
       qemuFw = "${pkgs.qemu}/share/qemu";
     in
@@ -28,7 +27,10 @@
 
         gnome-vm = pkgs.writeShellApplication {
           name = "gnome-vm";
-          runtimeInputs = [ pkgs.qemu pkgs.coreutils ];
+          runtimeInputs = [
+            pkgs.qemu
+            pkgs.coreutils
+          ];
           text = ''
             STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/gnome-vm"
             mkdir -p "$STATE_DIR"

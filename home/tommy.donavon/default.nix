@@ -22,7 +22,12 @@ in
     programs = {
       terminal = {
         editors.nvim.package = inputs'.lunavim.packages.default;
-        tools.claude = enabled;
+        tools = {
+          claude = enabled;
+          codex = enabled;
+          antigravity = enabled;
+          podman = enabled;
+        };
       };
       graphical.firefox.workEnable = true;
 

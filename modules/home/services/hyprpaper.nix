@@ -7,7 +7,7 @@
 let
   inherit (lib) mkIf;
 
-  cond = pkgs.stdenv.isLinux && config.nest.programs.wms.hyprland.enable;
+  cond = pkgs.stdenv.hostPlatform.isLinux && config.nest.programs.wms.hyprland.enable;
 in
 {
 

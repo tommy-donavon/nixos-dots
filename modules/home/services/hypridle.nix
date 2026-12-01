@@ -6,7 +6,7 @@
 }:
 let
   inherit (lib) mkIf getExe;
-  cond = pkgs.stdenv.isLinux && config.nest.programs.graphical.hyprlock.enable;
+  cond = pkgs.stdenv.hostPlatform.isLinux && config.nest.programs.graphical.hyprlock.enable;
 in
 {
 

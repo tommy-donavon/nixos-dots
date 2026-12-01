@@ -2,6 +2,9 @@
 {
   home.packages = with pkgs; [
     opencode
-    claude-code
+    code-cursor
+    go
+    glab
+    gnupg
   ];
 }

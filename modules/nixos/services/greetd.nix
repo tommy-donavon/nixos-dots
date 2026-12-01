@@ -22,7 +22,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = with pkgs.greetd; [
+    environment.systemPackages = with pkgs; [
       tuigreet
     ];
     services.greetd = {

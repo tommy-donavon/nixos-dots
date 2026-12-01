@@ -28,7 +28,7 @@ in
 
     # Large builds apparently fail due to an issue with darwin:
     # https://github.com/NixOS/nix/issues/4119
-    sandbox = pkgs.stdenv.isLinux;
+    sandbox = pkgs.stdenv.hostPlatform.isLinux;
 
     use-xdg-base-directories = true;
 

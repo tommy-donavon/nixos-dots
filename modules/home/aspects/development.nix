@@ -34,10 +34,15 @@ in
         typos-lsp
       ]
       ++ lib.optionals cfg.opsEnable [
-        argocd
         tenv
         kind
-        teleport_18
+        awscli2
+        bazelisk
+        # bazelisk ships only a `bazelisk` binary; provide a `bazel` symlink to it.
+        (pkgs.runCommand "bazel" { } ''
+          mkdir -p $out/bin
+          ln -s ${pkgs.bazelisk}/bin/bazelisk $out/bin/bazel
+        '')
       ]
       ++ lib.optionals cfg.dataEnable [
         dbeaver-bin
@@ -56,6 +61,7 @@ in
             starship = enabled;
             tealdeer = enabled;
             tmux = enabled;
+            workmux = enabled;
           };
         };
       };

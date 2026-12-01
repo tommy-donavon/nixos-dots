@@ -20,6 +20,9 @@ in
       networkmanager = {
         enable = true;
         wifi.powersave = false;
+        # 26.05: the default wpa_supplicant backend enables networking.wireless,
+        # which conflicts with iwd
+        wifi.backend = "iwd";
       };
     };
   };

@@ -13,7 +13,9 @@ in
   options.nest.aspects.vm = {
     enable = mkBoolOpt false "Configure the system as a QEMU guest VM. Pairs with nest.aspects.gnome.";
     autoLogin = mkBoolOpt true "Automatically log in the main user at GDM.";
-    shareTag = mkOpt lib.types.str "dots" "9p virtfs mount tag used by the host launcher for the dots share.";
+    shareTag =
+      mkOpt lib.types.str "dots"
+        "9p virtfs mount tag used by the host launcher for the dots share.";
     shareMountpoint = mkOpt lib.types.str "/mnt/dots" "Guest mountpoint for the shared dots folder.";
   };
 

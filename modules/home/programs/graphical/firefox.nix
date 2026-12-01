@@ -23,6 +23,8 @@ in
       enable = true;
 
       package = systemTernary pkgs pkgs.firefox null;
+      # keep the pre-26.05 profile location on Linux (avoids a profile migration)
+      configPath = mkIf pkgs.stdenv.hostPlatform.isLinux ".mozilla/firefox";
 
       profiles.${config.home.username} = {
         name = config.home.username;
@@ -61,6 +63,8 @@ in
             }
           ];
         };
+        # Firefox rewrites containers.json at runtime; the Nix definition is the source of truth
+        containersForce = true;
         containers = {
           personal = {
             id = 1;

@@ -28,16 +28,10 @@ in
         cleanup = "none";
         upgrade = true;
         extraFlags = [
-          "--zap"
-          "--force-cleanup"
           "--quiet"
         ];
       };
 
-      taps = [
-        "homebrew/bundle"
-        "homebrew/services"
-      ];
     };
   };
 

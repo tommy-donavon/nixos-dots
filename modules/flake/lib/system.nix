@@ -8,7 +8,7 @@ let
     else if pkgs.stdenv.hostPlatform.isDarwin then
       d
     else
-      throw "unsupported system: ${pkgs.stdenv.system}";
+      throw "unsupported system: ${pkgs.stdenv.hostPlatform.system}";
 in
 {
   inherit systemTernary;

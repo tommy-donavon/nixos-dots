@@ -12,7 +12,12 @@ let
 
 in
 {
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # home-manager runs compinit; a second system-wide pass sees a different
+    # fpath and forces both to rebuild .zcompdump on every new shell
+    enableGlobalCompInit = false;
+  };
   users.users = genAttrs config.nest.system.users (
     name:
     {
