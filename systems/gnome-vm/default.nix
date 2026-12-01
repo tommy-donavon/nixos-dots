@@ -1,11 +1,10 @@
-{ self, inputs, ... }:
+{ self, modulesPath, ... }:
 let
   inherit (self.lib.module) enabled;
 in
 {
-  imports = [
-    inputs.nixos-generators.nixosModules.qcow-efi
-  ];
+  # upstream replacement for nixos-generators' qcow-efi format (qcow2 + EFI)
+  imports = [ "${modulesPath}/virtualisation/disk-image.nix" ];
 
   nest = {
     system = {

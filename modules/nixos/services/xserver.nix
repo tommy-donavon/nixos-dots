@@ -19,7 +19,6 @@ in
 
   config = mkIf cfg.enable {
     services.xserver = {
-      desktopManager.gnome.enable = false;
       videoDrivers = [ "nvidia" ];
 
       desktopManager.xterm.enable = false;

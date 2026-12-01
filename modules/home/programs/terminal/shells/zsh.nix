@@ -56,7 +56,7 @@ in
         export DOTS_DIR="$HOME/dots"
 
       ''
-      + lib.optionalString pkgs.stdenv.isDarwin ''
+      + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
         if [ -f /opt/homebrew/bin/brew ]; then
           	eval "$("/opt/homebrew/bin/brew" shellenv)"
               export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
@@ -74,6 +74,7 @@ in
         fi
         export PATH="$HOME/.local/state/home-manager/gcroots/current-home/home-path/bin:$PATH"
         # End Nix
+        export PATH="$HOME/.local/bin:$PATH"
       ''
       + ''
         eval "$(starship init zsh)"

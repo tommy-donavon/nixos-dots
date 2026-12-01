@@ -25,14 +25,11 @@ in
         "jq"
         "libpq"
         "libyaml"
-        "llvm"
-        "mysql@8.4"
         "openssl@3"
         "readline"
         "yq"
       ];
       casks = [
-        "cutter"
         "ghostty"
         "firefox"
       ];

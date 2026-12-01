@@ -17,9 +17,11 @@ in
     dataHome = "${config.home.homeDirectory}/.local/share";
     stateHome = "${config.home.homeDirectory}/.local/state";
 
-    userDirs = mkIf pkgs.stdenv.isLinux {
+    userDirs = mkIf pkgs.stdenv.hostPlatform.isLinux {
       enable = true;
       createDirectories = true;
+      # keep exporting XDG_*_DIR (pre-26.05 default); scripts rely on them
+      setSessionVariables = true;
 
       documents = "${config.home.homeDirectory}/documents";
       download = "${config.home.homeDirectory}/downloads";
@@ -31,7 +33,7 @@ in
       templates = "${config.home.homeDirectory}/public/templates";
 
       extraConfig = {
-        XDG_SCREENSHOTS_DIR = "${config.xdg.userDirs.pictures}/screenshots";
+        SCREENSHOTS = "${config.xdg.userDirs.pictures}/screenshots";
       };
     };
   };

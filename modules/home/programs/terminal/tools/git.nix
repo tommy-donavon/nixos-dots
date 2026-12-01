@@ -19,6 +19,12 @@ in
   };
 
   config = mkIf cfg.enable {
+    # Global ignore file referenced by core.excludesfile below.
+    home.file.".gitignore".text = ''
+      # workmux worktree directories (default <project>__worktrees/)
+      *__worktrees/
+    '';
+
     programs.delta = {
       enable = true;
       enableGitIntegration = true;
@@ -31,7 +37,7 @@ in
           email = "donavontommy@gmail.com";
         };
 
-        aliases = {
+        alias = {
           gone = ''
             !${git} fetch -p && ${git} for-each-ref --format='%(refname:short) %(upstream:track)' | \
             ${awk} '$2 == "[gone]" {print $1}' | \
@@ -76,6 +82,10 @@ in
           };
           core = {
             excludesfile = "~/.gitignore";
+            # builtin fs watcher + untracked cache: `git status` (and starship's
+            # git_status) in large repos goes from ~800ms to ~60ms
+            fsmonitor = true;
+            untrackedCache = true;
           };
           rebase = {
             autoSquash = true;

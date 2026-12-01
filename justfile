@@ -1,3 +1,5 @@
+export NIX_CONFIG := "experimental-features = nix-command flakes pipe-operators"
+
 [private]
 default:
     @just --list --unsorted

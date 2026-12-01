@@ -22,6 +22,11 @@
         arch = "aarch64";
         class = "darwin";
       };
+      # work laptop
+      MacBook-Pro = {
+        arch = "aarch64";
+        class = "darwin";
+      };
 
       # graphical GNOME VM (aarch64 for Apple Silicon)
       gnome-vm-aarch64 = {

@@ -31,6 +31,8 @@ in
 
     wayland.windowManager.hyprland = {
       enable = true;
+      # settings are written as hyprlang attrs; 26.05 defaults to lua
+      configType = "hyprlang";
       # package = null;
       # portalPackage = null;
       systemd = {

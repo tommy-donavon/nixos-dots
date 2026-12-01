@@ -22,6 +22,8 @@ in
       useUserPackages = true;
       useGlobalPkgs = false;
       backupFileExtension = "bak";
+      # replace a stale *.bak from an earlier switch instead of aborting activation
+      overwriteBackup = true;
       verbose = true;
 
       # home-manager users

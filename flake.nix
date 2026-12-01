@@ -49,18 +49,22 @@
       type = "github";
       owner = "nix-community";
       repo = "nh";
+      # tracks master; needs a newer rustc than the stable channel ships
+      inputs.nixpkgs.follows = "unstable";
     };
 
     caelestia-shell = {
       type = "github";
       owner = "caelestia-dots";
       repo = "shell";
+      inputs.nixpkgs.follows = "unstable";
     };
 
     nur = {
       type = "github";
       owner = "nix-community";
       repo = "NUR";
+      inputs.nixpkgs.follows = "unstable";
     };
 
     stylix = {
@@ -68,18 +72,21 @@
       owner = "nix-community";
       repo = "stylix";
       ref = "release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     treefmt-nix = {
       type = "github";
       owner = "numtide";
       repo = "treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     lunavim = {
       type = "github";
       owner = "tommy-donavon";
       repo = "lunavim";
+      inputs.nixpkgs.follows = "unstable";
     };
 
     systems = {
@@ -95,13 +102,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-generators = {
-      type = "github";
-      owner = "nix-community";
-      repo = "nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     wallpapers = {
       type = "github";
       owner = "tommy-donavon";
@@ -114,6 +114,21 @@
       owner = "VoltAgent";
       repo = "awesome-claude-code-subagents";
       flake = false;
+    };
+
+    # vendor-neutral skills shared by every AI tool
+    superpowers = {
+      type = "github";
+      owner = "obra";
+      repo = "superpowers";
+      flake = false;
+    };
+
+    workmux = {
+      type = "github";
+      owner = "raine";
+      repo = "workmux";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

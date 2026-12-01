@@ -6,6 +6,7 @@
     ./services
     ./tools
     ./nix.nix
+    ./system
     inputs.home-manager.darwinModules.home-manager
   ];
 

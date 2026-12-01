@@ -27,7 +27,7 @@ in
 
       settings = {
         gui = {
-          inherit authorColors;
+          theme = { inherit authorColors; };
           showBottomLine = false;
           nerdFontsVersion = "3";
         };
