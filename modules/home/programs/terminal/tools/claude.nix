@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -18,11 +19,15 @@ in
 
     programs.claude-code = {
       enable = true;
+      # stable lags months behind; unstable tracks upstream within a release or two
+      package = pkgs.unstable.claude-code;
 
       # shared MCP servers (programs.mcp), instructions and subagents from ai.nix
       enableMcpIntegration = true;
       inherit (ai) context;
       inherit (ai) agents;
+      # only the repo's own skills; superpowers arrives as a plugin
+      skills = ai.ownSkills;
 
       settings = {
         skipAllowlistPrompt = true;

@@ -122,10 +122,13 @@ in
 
     skills = mkOption {
       type = types.attrsOf (types.either types.lines types.path);
-      readOnly = true;
-      default =
-        superpowersSkills // lib.listToAttrs (map (a: lib.nameValuePair a.name (voltSkill a)) voltAgents);
       description = "Agent skills (SKILL.md content or skill directories) shared by every tool.";
+    };
+
+    ownSkills = mkOption {
+      type = types.attrsOf (types.either types.lines types.path);
+      default = { };
+      description = "Skills authored in this repo. Part of `skills`; also what Claude gets directly, since its other shared skills arrive through plugins.";
     };
 
     context = mkOption {
@@ -137,6 +140,18 @@ in
   };
 
   config = mkIf cfg.enable {
+    # set here rather than as an option default so other modules can add skills
+    nest.programs.terminal.tools.ai = {
+      ownSkills = {
+        handoff = ./team/handoff;
+        orchestrate = ./team/orchestrate;
+      };
+      skills =
+        superpowersSkills
+        // lib.listToAttrs (map (a: lib.nameValuePair a.name (voltSkill a)) voltAgents)
+        // cfg.ownSkills;
+    };
+
     programs.mcp = {
       enable = true;
       servers = {
