@@ -3,6 +3,13 @@
 Shared by every AI coding tool (Claude Code, Codex, Antigravity CLI). Managed in
 `~/dots/modules/home/programs/terminal/tools/AGENTS.md` — edit there, not in the generated copies.
 
+## Second brain
+`~/brain` is a markdown vault of knowledge shared by the user and every agent, searchable through the
+`brain` MCP server. Recall from it before answering from scratch on anything the user or an earlier
+session may have recorded (decisions, how their systems behave, preferences, past fixes), and file
+durable knowledge into it as you learn it. The **second-brain** skill holds the conventions — load it
+before the first read or write.
+
 ## graphify
 - **graphify** skill: turns any input into a knowledge graph. Trigger: `/graphify`.
   When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

@@ -124,6 +124,14 @@
       flake = false;
     };
 
+    # local search over the second-brain vault; keeps its own nixpkgs because
+    # its bun dependency hash is pinned against it
+    qmd = {
+      type = "github";
+      owner = "tobi";
+      repo = "qmd";
+    };
+
     workmux = {
       type = "github";
       owner = "raine";

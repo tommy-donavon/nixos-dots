@@ -26,6 +26,7 @@ in
           claude = enabled;
           codex = enabled;
           antigravity = enabled;
+          brain = enabled;
           podman = enabled;
         };
       };
